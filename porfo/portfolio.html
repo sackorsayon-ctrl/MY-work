@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lomax Sackor | Journalist, Media Manager & Computer Science Student</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background-color: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      background-color: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Timeline / Experience */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .timeline-date {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .timeline-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .role-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+
+    /* Media Outlets Chips */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .media-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">LOMAX<span>.</span>SACKOR</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#media">Media Outlets</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div>
+      <span class="badge">Journalist • Media Manager • Computer Science Junior</span>
+      <h1>Hi, I'm Lomax Sackor.</h1>
+      <p>
+        An experienced Liberian broadcast journalist, station manager, and certified professional driver currently advancing into technology as a junior Computer Science student at Apex University of Liberia.
+      </p>
+      <div class="btn-group">
+        <a href="#experience" class="btn btn-primary">View My Experience</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- About & Roots -->
+  <section id="about">
+    <h2>Biography & Background</h2>
+    <div class="about-grid">
+      <div class="card">
+        <h3>Roots & Early Life</h3>
+        <p>
+          Born on March 14, 1994, to Mr. and Mrs. Sackor in Bannah Worteh Township, Kpanyan District, Sinoe County, Liberia. Raised with strong community values that shaped a career in public information and leadership.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Media & Leadership</h3>
+        <p>
+          Over seven years of hands-on experience in radio broadcasting, news reporting, financial administration, and station management across Sinoe County and national media networks.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Tech & Additional Credentials</h3>
+        <p>
+          Currently pursuing a Bachelor's degree in Computer Science to bridge journalism with modern digital technology. Also holds a certified test-passed credential as a professional driver.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2>Professional Experience</h2>
+    <div class="timeline">
+      
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-title">Station Manager</div>
+          <div class="timeline-date">2022 – 2023</div>
+        </div>
+        <div class="timeline-sub">Wylie Communication Services Inc. • Juarzon District, Sinoe County</div>
+        <p>
+          Directed daily broadcast operations, supervised editorial and technical teams, and oversaw community outreach programming.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-title">Multi-Role Broadcast Professional</div>
+          <div class="timeline-date">2016 – 2021</div>
+        </div>
+        <div class="timeline-sub">Liberty Broadcasting Services (105.5 FM) • Greenville, Sinoe County</div>
+        <p>
+          Rose through the ranks over a five-year tenure, gaining comprehensive experience across newsroom reporting, station administration, financial management, and executive leadership.
+        </p>
+        <div class="role-tags">
+          <span class="tag">Station Manager</span>
+          <span class="tag">Administrator</span>
+          <span class="tag">Finance Officer</span>
+          <span class="tag">News Reporter</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-title">Certified Professional Driver</div>
+          <div class="timeline-date">Certified</div>
+        </div>
+        <div class="timeline-sub">Test-Passed Certificate Holder</div>
+        <p>
+          Licensed and certified professional driver with strong knowledge of road safety, logistics, and reliable field transport across Liberia.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Media Contributions -->
+  <section id="media">
+    <h2>Media Contributions & Writing</h2>
+    <p style="color: var(--text-muted); margin-bottom: 1rem;">
+      Beyond station management, I have contributed news reports and articles to several prominent Liberian radio, television, and print outlets:
+    </p>
+    <div class="media-grid">
+      <div class="media-box">Punch FM & TV</div>
+      <div class="media-box">Fabric FM</div>
+      <div class="media-box">Radio Gbazon</div>
+      <div class="media-box">Red Lion FM & TV</div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-title">BSc in Computer Science (Junior Student)</div>
+          <div class="timeline-date">In Progress</div>
+        </div>
+        <div class="timeline-sub">Apex University of Liberia</div>
+        <p>
+          Developing foundational and practical skills in computing, software systems, and digital information management.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-header">
+          <div class="timeline-title">High School Diploma</div>
+          <div class="timeline-date">2017 – 2018</div>
+        </div>
+        <div class="timeline-sub">Seebeh High School • Seebeh Community, Greenville City, Sinoe County</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p style="margin-bottom: 1rem;">
+        Available for journalism assignments, media consultancy, administrative roles, and technology collaborations.
+      </p>
+      <p><strong>Location:</strong> Liberia (Sinoe County / Monrovia)</p>
+      <p><strong>Email:</strong> <span style="color: var(--accent);">lomaxsackor10@gmail.com</span> <em>(Replace with your email)</em></p>
+      <p><strong>Phone:</strong> <span style="color: var(--accent);">+231 880935101</span> <em>(Replace with your phone number)</em></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Lomax Sackor. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
